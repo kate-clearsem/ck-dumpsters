@@ -116,9 +116,9 @@ textarea {
 .site-header {
   position: sticky;
   z-index: 10;
-  top: 16px;
+  top: 0;
   padding-top: 72px;
-  background: transparent;
+  background: #fff;
 }
 
 .site-header__inner {
@@ -213,12 +213,12 @@ textarea {
   border-radius: 5px;
   color: var(--navy);
   font-family: var(--heading);
-  font-size: 21px;
   letter-spacing: 0.015em;
   line-height: 1;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
+  font-size: 25px;
   transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
   cursor: pointer;
 }
@@ -230,7 +230,14 @@ textarea {
 }
 
 .button--paint {
-  background: var(--lime) url("assets/graphics-and-icons/Main-CTA-button.svg") center / 100% 100% no-repeat;
+  overflow: visible;
+  border-radius: 0;
+  background: url("assets/graphics-and-icons/Main-CTA-button.svg") center / 100% 100% no-repeat;
+}
+
+.button--paint:hover {
+  box-shadow: none;
+  filter: saturate(1.15) drop-shadow(0 6px 8px rgba(1, 31, 66, 0.2));
 }
 
 .button--blue {
@@ -241,19 +248,18 @@ textarea {
 .button--nav {
   min-height: 38px;
   padding: 9px 16px;
-  font-size: 17px;
+  font-size: 25px;
   white-space: nowrap;
 }
 
 .button--small {
   min-height: 38px;
   padding: 9px 15px;
-  font-size: 18px;
 }
 
 .hero {
   overflow: hidden;
-  background: #ededed;
+  background: #fff;
 }
 
 .hero__copy {
@@ -351,7 +357,7 @@ h3:hover,
 .hero__image {
   position: relative;
   height: clamp(210px, 26vw, 370px);
-  background: #ededed url("assets/images/Dumps_Hero.png") center 40% / cover no-repeat;
+  background: #fff url("assets/images/Dumps_Hero.png") center 40% / cover no-repeat;
 }
 
 .benefits {
@@ -902,7 +908,7 @@ h3:hover,
   z-index: 3;
 }
 
-.map-marker--baker { --marker-x: 16%; --marker-y: 25%; }
+.map-marker--baker { --marker-x: 13.3%; --marker-y: 23%; }
 .map-marker--duval { --marker-x: 63%; --marker-y: 20%; }
 .map-marker--putnam { --marker-x: 50%; --marker-y: 51%; }
 .map-marker--clay { --marker-x: 81.5%; --marker-y: 55%; }
@@ -1255,7 +1261,7 @@ h3:hover,
     text-align: center;
   }
   .topline__inner > span:last-child { display: none; }
-  .site-header { top: 8px; padding-top: 8px; }
+  .site-header { top: 0; padding-top: 8px; }
   .site-header__inner {
     width: calc(100% - 32px);
     height: 70px;
@@ -1282,6 +1288,7 @@ h3:hover,
   .primary-nav a { text-align: center; }
   .primary-nav a:not(.button) { color: var(--navy); }
   .primary-nav .button { align-self: center; }
+  .primary-nav .button--nav { font-size: 25px; }
   .hero__copy { padding: 38px 0 16px; }
   .primary-nav .primary-nav__home::after { background: var(--navy); }
   .primary-nav .primary-nav__home:hover { color: var(--navy); }
@@ -1334,7 +1341,6 @@ h3:hover,
   .size-guide__item img { height: 125px; }
   .site-footer__main { width: calc(100% - 40px); gap: 24px 18px; }
   .site-footer__bottom { flex-direction: column; justify-content: center; gap: 4px; text-align: center; }
-  .button { font-size: 19px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
