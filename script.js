@@ -46,6 +46,99 @@ document.querySelectorAll(".faq-item").forEach((item) => {
   });
 });
 
+const serviceAreaMap = document.querySelector(".service-area__map");
+if (serviceAreaMap) {
+  const countyImage = serviceAreaMap.querySelector(".map-county");
+  const countyLabel = serviceAreaMap.querySelector(".map-label");
+  const countyLabelName = serviceAreaMap.querySelector(".map-label__county");
+  const mapMarkers = Array.from(serviceAreaMap.querySelectorAll(".map-marker"));
+  let selectedMarker = mapMarkers.find((marker) => marker.getAttribute("aria-pressed") === "true");
+  let hoveredMarker = null;
+  let focusedMarker = null;
+
+  const displayCounty = (marker) => {
+    const county = marker.dataset.county;
+    countyImage.src = marker.dataset.mapSrc;
+    countyImage.alt = `Map showing ${county} County highlighted`;
+    countyLabelName.textContent = `${county} County`;
+    countyLabel.style.left = marker.dataset.labelX;
+    countyLabel.style.top = marker.dataset.labelY;
+  };
+
+  const updateCountyDisplay = () => {
+    const activeMarker = focusedMarker || hoveredMarker || selectedMarker;
+    if (activeMarker) displayCounty(activeMarker);
+  };
+
+  const selectCounty = (marker) => {
+    selectedMarker = marker;
+    mapMarkers.forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === marker));
+    });
+    updateCountyDisplay();
+  };
+
+  mapMarkers.forEach((marker) => {
+    marker.addEventListener("mouseenter", () => {
+      hoveredMarker = marker;
+      updateCountyDisplay();
+    });
+    marker.addEventListener("mouseleave", () => {
+      if (hoveredMarker === marker) hoveredMarker = null;
+      updateCountyDisplay();
+    });
+    marker.addEventListener("focus", () => {
+      focusedMarker = marker;
+      updateCountyDisplay();
+    });
+    marker.addEventListener("blur", () => {
+      if (focusedMarker === marker) focusedMarker = null;
+      updateCountyDisplay();
+    });
+    marker.addEventListener("click", () => selectCounty(marker));
+  });
+
+  if (selectedMarker) {
+    mapMarkers.forEach((marker) => {
+      marker.setAttribute("aria-pressed", String(marker === selectedMarker));
+    });
+    updateCountyDisplay();
+  }
+}
+
+const rentalDialog = document.querySelector("#rental-dialog");
+if (rentalDialog) {
+  const dialogContent = rentalDialog.querySelector(".rental-dialog__content");
+  const closeButton = rentalDialog.querySelector(".rental-dialog__close");
+
+  document.querySelectorAll(".rental-card").forEach((card) => {
+    const openButton = card.querySelector(".rental-card__open");
+    if (!openButton) return;
+
+    openButton.addEventListener("click", () => {
+      const detailCard = card.cloneNode(true);
+      detailCard.classList.remove("reveal", "is-visible");
+      detailCard.querySelector(".rental-card__open")?.remove();
+      detailCard.querySelector("h3").id = "rental-dialog-title";
+      dialogContent.replaceChildren(detailCard);
+      rentalDialog.setAttribute("aria-labelledby", "rental-dialog-title");
+      rentalDialog.showModal();
+    });
+  });
+
+  closeButton.addEventListener("click", () => rentalDialog.close());
+  rentalDialog.addEventListener("cancel", () => rentalDialog.close());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && rentalDialog.open) rentalDialog.close();
+  });
+  rentalDialog.addEventListener("click", (event) => {
+    if (event.target === rentalDialog) rentalDialog.close();
+    if (event.target instanceof Element && event.target.closest('a[href="#request"]')) {
+      rentalDialog.close();
+    }
+  });
+}
+
 const rentalForm = document.querySelector("#rental-form");
 const formNote = document.querySelector("#form-note");
 
