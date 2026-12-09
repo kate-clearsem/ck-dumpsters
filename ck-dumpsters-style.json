@@ -129,6 +129,18 @@
         "inner_width": "min(1840px, calc(100% - 80px))",
         "inner_padding": "0 40px",
         "gap_px": 20,
+        "tagline": "Residential, Commercial, & Construction Dumpster Rentals Serving Northeast Florida",
+        "tagline_links": [
+          {
+            "text": "Dumpster Rentals",
+            "href": "#request"
+          },
+          {
+            "text": "Northeast Florida",
+            "href": "#service-area-map"
+          }
+        ],
+        "link_hover_color": "#B6FA1A",
         "mobile_behavior": "Hide the service tagline at max-width 760px; center the phone line."
       },
       "header_bar": {
