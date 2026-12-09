@@ -6,43 +6,46 @@
     <meta name="theme-color" content="#011f42">
     <meta name="description" content="CK Dumpsters makes dumpster rentals simple for residential and commercial projects across Northeast Florida.">
     <title>CK Dumpsters | Big Projects, Simple Solutions</title>
+    <link rel="icon" type="image/png" href="assets/logos/CK_Dumpsters_Logo_Main.png">
     <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="topline">
-      <div class="topline__inner">
-        <span>Call Today <i class="topline__phone-icon" data-lucide="phone" aria-hidden="true"></i> <a href="tel:+19049031184">(904) 903-1184</a></span>
-        <span>Residential, Commercial, &amp; Construction Dumpster Rentals Serving Northeast Florida</span>
+    <div class="site-header-stack">
+      <div class="topline">
+        <div class="topline__inner">
+          <span>Call Today <i class="topline__phone-icon" data-lucide="phone" aria-hidden="true"></i> <a href="tel:+19049031184">(904) 903-1184</a></span>
+          <span>Residential, Commercial, &amp; Construction Dumpster Rentals Serving Northeast Florida</span>
+        </div>
       </div>
-    </div>
 
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="brand" href="#top" aria-label="CK Dumpsters home">
-          <img src="assets/logos/CK_Dumpsters_Logo_Main.png" alt="CK Dumpsters">
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-          <i data-lucide="menu" aria-hidden="true"></i>
-        </button>
-        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-          <a class="primary-nav__home" href="#top">Home</a>
-          <a href="#how-it-works">About</a>
-          <a href="#rentals">Rentals</a>
-          <a href="#rentals">Pricing</a>
-          <a href="#request">Contact</a>
-          <a class="button button--paint button--nav" href="#request">Request a Dumpster Rental</a>
-        </nav>
-      </div>
-    </header>
+      <header class="site-header">
+        <div class="site-header__inner">
+          <a class="brand" href="#top" aria-label="CK Dumpsters home">
+            <img src="assets/logos/CK_Dumpsters_Logo_Main.png" alt="CK Dumpsters">
+          </a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+          <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+            <a class="primary-nav__home" href="#top">Home</a>
+            <a href="#how-it-works">About</a>
+            <a href="#rentals">Rentals</a>
+            <a href="#rentals">Pricing</a>
+            <a href="#request">Contact</a>
+            <a class="button button--paint button--nav" href="#request">Request a Dumpster Rental</a>
+          </nav>
+        </div>
+      </header>
+    </div>
 
     <main id="main">
       <section class="hero" id="top">
         <div class="hero__copy reveal">
-          <h1><span class="hero__line hero__line--first">Big projects.</span><span class="hero__line">Simple solutions.</span></h1>
-          <p class="hero__intro">The right dumpster for your next project, delivered when you need it.</p>
+          <h1><span class="hero__line hero__line--first">Big Projects,</span><span class="hero__line">Simple Solutions</span></h1>
+          <p class="hero__intro">Big projects create big messes. We're here to help! CK Dumpsters provides affordable, reliable roll-off dumpster rentals for homeowners, businesses, and contractors throughout Northeast Florida. From small home cleanouts to large construction projects, we have the right dumpster to help you get the job done.</p>
           <div class="hero__actions">
             <a class="button button--paint" href="#request">Request a Dumpster Rental</a>
             <a class="button button--blue" href="#rentals">See Options &amp; Pricing</a>
@@ -89,28 +92,82 @@
           <img src="assets/images/CKDump_FormImage.webp" alt="Roll-off dumpster loaded with a project cleanup">
         </div>
         <div class="request__panel reveal">
-          <h2>Let’s talk trash.</h2>
+          <h2>Let’s talk trash</h2>
           <p>Tell us a little about your project and we’ll help you find the right dumpster.</p>
           <form class="request-form" id="rental-form">
-            <label class="sr-only" for="name">Name</label>
-            <input id="name" name="name" autocomplete="name" placeholder="Name" required>
-            <label class="sr-only" for="phone">Phone number</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone Number" required>
-            <label class="sr-only" for="dumpster">Choose dumpster</label>
-            <select id="dumpster" name="dumpster" required>
-              <option value="" selected disabled>Choose Dumpster</option>
-              <option>15-Yard Rental</option>
-              <option>20-Yard Rental</option>
-              <option>30-Yard Rental</option>
-              <option>20-Yard Concrete</option>
-              <option>Not sure yet</option>
-            </select>
-            <label class="sr-only" for="project">Project location</label>
-            <input id="project" name="project" placeholder="Project Location">
-            <label class="sr-only" for="delivery-date">Preferred delivery date</label>
-            <input id="delivery-date" name="delivery-date" placeholder="Preferred Delivery Date">
-            <label class="sr-only" for="project-notes">Tell us about your project</label>
-            <textarea id="project-notes" name="project-notes" rows="3" placeholder="Tell Us About Your Project"></textarea>
+            <div class="request-form__row">
+              <div class="request-form__field">
+                <label class="sr-only" for="name">Name</label>
+                <i data-lucide="user-round" aria-hidden="true"></i>
+                <input id="name" name="name" autocomplete="name" placeholder="Name" required>
+              </div>
+              <div class="request-form__field">
+                <label class="sr-only" for="phone">Phone number</label>
+                <i data-lucide="phone" aria-hidden="true"></i>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone Number" required>
+              </div>
+            </div>
+            <div class="request-form__field request-form__field--dropdown">
+              <label class="sr-only" id="dumpster-label" for="dumpster-control">Choose dumpster</label>
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+              <button
+                class="request-form__dropdown"
+                id="dumpster-control"
+                type="button"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="dumpster-options"
+                aria-labelledby="dumpster-label dumpster-value"
+                aria-required="true"
+              >
+                <span id="dumpster-value">Choose Dumpster</span>
+                <i class="request-form__dropdown-arrow" data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <ul
+                class="request-form__dropdown-menu"
+                id="dumpster-options"
+                role="listbox"
+                aria-labelledby="dumpster-label"
+                hidden
+              >
+                <li id="dumpster-option-15" role="option" aria-selected="false" data-value="15-Yard Rental">15-Yard Rental</li>
+                <li id="dumpster-option-20" role="option" aria-selected="false" data-value="20-Yard Rental">20-Yard Rental</li>
+                <li id="dumpster-option-30" role="option" aria-selected="false" data-value="30-Yard Rental">30-Yard Rental</li>
+                <li id="dumpster-option-concrete" role="option" aria-selected="false" data-value="20-Yard Concrete">20-Yard Concrete</li>
+                <li id="dumpster-option-unsure" role="option" aria-selected="false" data-value="Not sure yet">Not sure yet</li>
+              </ul>
+              <select
+                class="request-form__native-select"
+                id="dumpster"
+                name="dumpster"
+                required
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <option value="" selected disabled>Choose Dumpster</option>
+                <option>15-Yard Rental</option>
+                <option>20-Yard Rental</option>
+                <option>30-Yard Rental</option>
+                <option>20-Yard Concrete</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="request-form__field">
+              <label class="sr-only" for="project">Dropoff location</label>
+              <i data-lucide="map-pin-check" aria-hidden="true"></i>
+              <input id="project" name="project" placeholder="Dropoff Location">
+            </div>
+            <div class="request-form__field">
+              <label class="sr-only" for="delivery-date">Preferred delivery date</label>
+              <i data-lucide="calendar-clock" aria-hidden="true"></i>
+              <input id="delivery-date" name="delivery-date" type="date">
+            </div>
+            <div class="request-form__field request-form__field--textarea">
+              <label class="sr-only" for="project-notes">Tell us about your project</label>
+              <i data-lucide="square-pen" aria-hidden="true"></i>
+              <textarea id="project-notes" name="project-notes" rows="3" placeholder="Tell Us About Your Project"></textarea>
+            </div>
             <button class="button button--paint" type="submit">Request a Dumpster Rental</button>
             <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
           </form>
@@ -124,85 +181,108 @@
         </div>
         <div class="rental-grid">
           <article class="rental-card reveal">
-            <button class="rental-card__open" type="button" aria-label="View 15-Yard Rental details" aria-haspopup="dialog"></button>
-            <img class="rental-card__photo" src="assets/images/CK_Dumpster_15yd.webp" alt="15-yard dumpster">
             <div class="rental-card__body">
-              <h3>15-Yard Rental</h3>
+              <h2 class="rental-card__title">15-Yard Dumpster</h2>
+              <img class="rental-card__diagram" src="assets/graphics-and-icons/CK-Dumpster_Illustration_15YARD.png" alt="15-yard dumpster illustration">
+              <h3 class="rental-card__price">$450 / 30 Days</h3>
               <div class="rental-card__specs">
-                <img class="rental-card__diagram" src="assets/graphics-and-icons/CKDumpster_Illustration_15yd_.svg" alt="15-yard dumpster illustration">
-                <div class="rental-card__details">
-                  <p class="price">$450 <span>/ rental</span></p>
-                  <p class="rental-card__capacity">Holds N Tons</p>
-                  <p class="rental-card__dimensions">12' L x 7' W x 5' H</p>
-                </div>
+                <h4 class="rental-card__capacity">2 Tons Included</h4>
+                <h4 class="rental-card__dimensions">12′ L × 7′ W × 5′ H</h4>
               </div>
-              <p class="rental-card__description">A compact choice for smaller renovations, cleanouts, and landscaping projects.</p>
-              <a class="button button--paint button--small" href="#request">Request this size</a>
+              <p class="rental-card__description">Ideal for smaller cleanouts, renovations, and home improvement projects.</p>
+              <ul class="rental-card__projects">
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Garage Cleanouts</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Attic Cleanouts</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Small Renovations</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Bathroom Remodels</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Yard Cleanup</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Roofing Projects</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Furniture Removal</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Household Junk</h5></li>
+              </ul>
+              <a class="button button--paint button--small" href="#request">Request a Dumpster Rental</a>
+              <p class="rental-card__fine-print">*Prices reflect 30-day rental period. Add $75 for each additional ton.</p>
             </div>
           </article>
           <article class="rental-card reveal">
-            <button class="rental-card__open" type="button" aria-label="View 20-Yard Rental details" aria-haspopup="dialog"></button>
-            <img class="rental-card__photo" src="assets/images/CK_Dumpster_20yd.webp" alt="20-yard dumpster">
             <div class="rental-card__body">
-              <h3>20-Yard Rental</h3>
+              <h2 class="rental-card__title">20-Yard Dumpster</h2>
+              <img class="rental-card__diagram" src="assets/graphics-and-icons/CK-Dumpster_Illustration_20YARD.png" alt="20-yard dumpster illustration">
+              <h3 class="rental-card__price">$550 / 30 Days</h3>
               <div class="rental-card__specs">
-                <img class="rental-card__diagram" src="assets/graphics-and-icons/CKDumpster_Illustration_20yd_.svg" alt="20-yard dumpster illustration">
-                <div class="rental-card__details">
-                  <p class="price">$650 <span>/ rental</span></p>
-                  <p class="rental-card__capacity">Holds N Tons</p>
-                  <p class="rental-card__dimensions">20' L x 7' W x 4' H</p>
-                </div>
+                <h4 class="rental-card__capacity">3 Tons Included</h4>
+                <h4 class="rental-card__dimensions">20′ L × 7′ W × 4′ H</h4>
               </div>
-              <p class="rental-card__description">Room for bigger remodels, roofing work, and larger household cleanups.</p>
-              <a class="button button--paint button--small" href="#request">Request this size</a>
+              <p class="rental-card__description">A versatile option for medium-sized residential and commercial projects.</p>
+              <ul class="rental-card__projects">
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Kitchen Remodels</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Home Cleanouts</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Roofing Projects</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Flooring Removal</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Deck Removal</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Landscaping Projects</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Office Cleanouts</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Construction Debris</h5></li>
+              </ul>
+              <a class="button button--paint button--small" href="#request">Request a Dumpster Rental</a>
+              <p class="rental-card__fine-print">*Prices reflect 30-day rental period. Add $75 for each additional ton.</p>
             </div>
           </article>
           <article class="rental-card reveal">
-            <button class="rental-card__open" type="button" aria-label="View 30-Yard Rental details" aria-haspopup="dialog"></button>
-            <img class="rental-card__photo" src="assets/images/CK_Dumpster_30yd.webp" alt="30-yard dumpster">
             <div class="rental-card__body">
-              <h3>30-Yard Rental</h3>
+              <h2 class="rental-card__title">30-Yard Dumpster</h2>
+              <img class="rental-card__diagram" src="assets/graphics-and-icons/CK-Dumpster_Illustration_30YARD.png" alt="30-yard dumpster illustration">
+              <h3 class="rental-card__price">$650 / 30 Days</h3>
               <div class="rental-card__specs">
-                <img class="rental-card__diagram" src="assets/graphics-and-icons/CKDumpster_Illustration_30yd_.svg" alt="30-yard dumpster illustration">
-                <div class="rental-card__details">
-                  <p class="price">$950 <span>/ rental</span></p>
-                  <p class="rental-card__capacity">Holds N Tons</p>
-                  <p class="rental-card__dimensions">20' L x 7' W x 6' H</p>
-                </div>
+                <h4 class="rental-card__capacity">4 Tons Included</h4>
+                <h4 class="rental-card__dimensions">20′ L × 7′ W × 6′ H</h4>
               </div>
-              <p class="rental-card__description">Extra capacity for major construction, demolition, and commercial projects.</p>
-              <a class="button button--paint button--small" href="#request">Request this size</a>
+              <p class="rental-card__description">Extra space for large renovations, construction projects, and major cleanouts.</p>
+              <ul class="rental-card__projects">
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>New Construction</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Large Renovations</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Estate Cleanouts</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Home Additions</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Demolition Projects</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Commercial Cleanouts</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Large Roofing Projects</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Property Cleanups</h5></li>
+              </ul>
+              <a class="button button--paint button--small" href="#request">Request a Dumpster Rental</a>
+              <p class="rental-card__fine-print">*Prices reflect 30-day rental period. Add $75 for each additional ton.</p>
             </div>
           </article>
           <article class="rental-card reveal">
-            <button class="rental-card__open" type="button" aria-label="View 20-Yard Concrete details" aria-haspopup="dialog"></button>
-            <img class="rental-card__photo" src="assets/images/CK_Dumpster_Concrete.webp" alt="Concrete dumpster rental">
             <div class="rental-card__body">
-              <h3>20-Yard Concrete</h3>
+              <h2 class="rental-card__title">20-Yard Concrete Dumpster</h2>
+              <img class="rental-card__diagram" src="assets/graphics-and-icons/CK-Dumpster_Illustration_20YARD.png" alt="20-yard dumpster illustration">
+              <h3 class="rental-card__price">$450 / 30 Days</h3>
               <div class="rental-card__specs">
-                <img class="rental-card__diagram" src="assets/graphics-and-icons/CKDumpster_Illustration_20yd_.svg" alt="20-yard dumpster illustration">
-                <div class="rental-card__details">
-                  <p class="price">$650 <span>/ rental</span></p>
-                  <p class="rental-card__capacity">Holds N Tons</p>
-                  <p class="rental-card__dimensions">20' L x 7' W x 4' H</p>
-                </div>
+                <h4 class="rental-card__capacity">Concrete Only</h4>
+                <h4 class="rental-card__dimensions">Dimensions: TBD</h4>
               </div>
-              <p class="rental-card__description">Dedicated option for concrete, block, and other approved heavy materials.</p>
-              <a class="button button--paint button--small" href="#request">Request this size</a>
+              <p class="rental-card__description">Designed specifically for concrete disposal during demolition and renovation projects.</p>
+              <ul class="rental-card__projects">
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Driveway Removal</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Patio Demolition</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Sidewalk Removal</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Concrete Slabs</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Concrete Walkways</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Concrete Demolition</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Concrete Steps</h5></li>
+                <li><i data-lucide="trash-2" aria-hidden="true"></i><h5>Concrete Tear-Outs</h5></li>
+              </ul>
+              <a class="button button--paint button--small" href="#request">Request a Dumpster Rental</a>
+              <p class="rental-card__fine-print">*Prices reflect 30-day rental period. Add $75 for each additional ton.</p>
             </div>
           </article>
         </div>
-        <dialog class="rental-dialog" id="rental-dialog" aria-label="Rental details">
-          <button class="rental-dialog__close" type="button" aria-label="Close rental details">×</button>
-          <div class="rental-dialog__content"></div>
-        </dialog>
-        <p class="fine-print">Rental rates and terms shown are for demonstration. Contact CK Dumpsters to confirm current availability and pricing.</p>
       </section>
 
-      <section class="materials section-wrap">
+      <section class="materials section-wrap" id="materials">
         <div class="section-heading reveal">
-          <h2>What can you put in a roll-off dumpster?</h2>
-          <p>Know before you throw.</p>
+          <h2>What can you put in<br>a roll-off dumpster?</h2>
+          <p>Know before you throw! Knowing what materials are accepted and prohibited can help you avoid disposal issues, prevent unexpected fees, and select the appropriate dumpster rental for your project.</p>
         </div>
         <div class="materials__cards">
           <article class="materials-card materials-card--accepted reveal">
@@ -228,20 +308,19 @@
             </ul>
           </article>
         </div>
-        <p class="fine-print materials__note">Material acceptance may vary by rental. If you have questions about a specific item, please call before loading your dumpster.</p>
+        <p class="materials__note">Heavy materials such as <strong>concrete, brick, block, dirt, and soil require special approval due to their weight. Appliances, electronics, and mattresses also require prior approval.</strong> Not sure if something can go in your dumpster? Give us a call at <strong><a href="tel:+19049031184">(904) 903-1184</a></strong> before you toss it! Our team can help you determine which materials are permitted and which dumpster is best suited for your project.</p>
         <a class="button button--paint" href="#request">Request a Dumpster Rental</a>
       </section>
 
       <section class="process section-band section-band--navy" id="how-it-works">
         <div class="section-heading section-heading--light reveal">
-          <h2>You fill it, we haul it</h2>
-          <p>Renting a dumpster shouldn’t slow down your project. We’ll take care of the heavy lifting.</p>
+          <h2>You Fill It,<br class="process__title-break"> We Haul It.</h2>
         </div>
         <div class="steps">
-          <article class="step reveal"><span class="step__number">1</span><h3>Choose your size</h3><p>Pick the dumpster that fits your project or ask us for help deciding.</p></article>
-          <article class="step reveal"><span class="step__number">2</span><h3>Schedule delivery</h3><p>Choose a delivery date and we’ll bring the dumpster to your location.</p></article>
-          <article class="step reveal"><span class="step__number">3</span><h3>Fill it up</h3><p>Load approved materials at your own pace during your rental period.</p></article>
-          <article class="step reveal"><span class="step__number">4</span><h3>We haul it away</h3><p>When you’re ready, schedule pickup and we’ll handle the rest.</p></article>
+          <article class="step reveal"><span class="step__number">1</span><h3>Choose Your Dumpster</h3><p>Select the dumpster size that best fits your project. Not sure? We're happy to help!</p></article>
+          <article class="step reveal"><span class="step__number">2</span><h3>Schedule Delivery</h3><p>Choose your preferred delivery date, and we'll bring the dumpster to your location.</p></article>
+          <article class="step reveal"><span class="step__number">3</span><h3>Fill It Up</h3><p>Load your dumpster with approved materials at your own pace during your rental period.</p></article>
+          <article class="step reveal"><span class="step__number">4</span><h3>Schedule Pickup</h3><p>When your project is complete, give us a call and we'll haul it away.</p></article>
         </div>
         <div class="service-area">
           <div class="service-area__copy reveal">
@@ -260,26 +339,16 @@
             </div>
           </div>
           <div class="service-area__map reveal" role="group" aria-label="Explore service areas by county">
-            <img class="map-county" src="assets/graphics-and-icons/CKDumpster_MapArea_Duval.svg" alt="Map showing Duval County highlighted">
-            <div class="map-label" aria-live="polite">
-              <strong class="map-label__county">Duval County</strong>
+            <img class="map-county" src="assets/service-area-map/CKDumpster_MapArea_Blank.svg" alt="Map of Northeast Florida counties">
+            <button class="map-marker" type="button" data-county="Baker" data-map-x="48.5" data-map-y="79.9" data-map-src="assets/service-area-map/CKDumpster_MapArea_Baker.svg" data-tooltip-position="top-left" aria-label="Select Baker County" aria-pressed="false" aria-controls="service-area-tooltip"></button>
+            <button class="map-marker" type="button" data-county="Duval" data-map-x="216.8" data-map-y="73.8" data-map-src="assets/service-area-map/CKDumpster_MapArea_Duval.svg" data-tooltip-position="left-center" aria-label="Select Duval County" aria-pressed="false" aria-controls="service-area-tooltip"></button>
+            <button class="map-marker" type="button" data-county="Clay" data-map-x="163.4" data-map-y="182.5" data-map-src="assets/service-area-map/CKDumpster_MapArea_Clay.svg" data-tooltip-position="top-right" aria-label="Select Clay County" aria-pressed="false" aria-controls="service-area-tooltip"></button>
+            <button class="map-marker" type="button" data-county="St. Johns" data-map-x="270.7" data-map-y="202" data-map-src="assets/service-area-map/CKDumpster_MapArea_StJohns.svg" data-tooltip-position="left-center" aria-label="Select St. Johns County" aria-pressed="false" aria-controls="service-area-tooltip"></button>
+            <button class="map-marker" type="button" data-county="Putnam" data-map-x="200.4" data-map-y="285.3" data-map-src="assets/service-area-map/CKDumpster_MapArea_Putnam.svg" data-tooltip-position="top-left" aria-label="Select Putnam County" aria-pressed="false" aria-controls="service-area-tooltip"></button>
+            <div class="map-label" id="service-area-tooltip" role="status" aria-live="polite" aria-hidden="true">
+              <strong class="map-label__county"></strong>
               <span>Explore Service Area</span>
             </div>
-            <button class="map-marker map-marker--baker" type="button" data-county="Baker" data-map-src="assets/graphics-and-icons/CKDumpster_MapArea_Baker.svg" data-label-x="13.3%" data-label-y="16.5%" aria-label="Select Baker County" aria-pressed="false">
-              <img src="assets/graphics-and-icons/CKDumpster_MapArea_GlowingDot.svg" alt="">
-            </button>
-            <button class="map-marker map-marker--duval" type="button" data-county="Duval" data-map-src="assets/graphics-and-icons/CKDumpster_MapArea_Duval.svg" data-label-x="63%" data-label-y="14%" aria-label="Select Duval County" aria-pressed="true">
-              <img src="assets/graphics-and-icons/CKDumpster_MapArea_GlowingDot.svg" alt="">
-            </button>
-            <button class="map-marker map-marker--putnam" type="button" data-county="Putnam" data-map-src="assets/graphics-and-icons/CKDumpster_MapArea_Putnam.svg" data-label-x="10%" data-label-y="45%" aria-label="Select Putnam County" aria-pressed="false">
-              <img src="assets/graphics-and-icons/CKDumpster_MapArea_GlowingDot.svg" alt="">
-            </button>
-            <button class="map-marker map-marker--clay" type="button" data-county="Clay" data-map-src="assets/graphics-and-icons/CKDumpster_MapArea_Clay.svg" data-label-x="42%" data-label-y="56%" aria-label="Select Clay County" aria-pressed="false">
-              <img src="assets/graphics-and-icons/CKDumpster_MapArea_GlowingDot.svg" alt="">
-            </button>
-            <button class="map-marker map-marker--stjohns" type="button" data-county="St. Johns" data-map-src="assets/graphics-and-icons/CKDumpster_MapArea_StJohns.svg" data-label-x="23%" data-label-y="75%" aria-label="Select St. Johns County" aria-pressed="false">
-              <img src="assets/graphics-and-icons/CKDumpster_MapArea_GlowingDot.svg" alt="">
-            </button>
           </div>
         </div>
       </section>
@@ -287,8 +356,10 @@
       <section class="reviews section-wrap" id="reviews">
         <div class="section-heading reveal">
           <h2>Trash talker approved</h2>
-          <p>We’re proud to help our neighbors tackle projects big and small.</p>
-          <span class="review-badge"><span aria-hidden="true">★★★★★</span> Locally loved service</span>
+          <p>Trash talk is encouraged! Hear what our customers have to say about their experience with CK Dumpsters.</p>
+        </div>
+        <div class="reviews__cta">
+          <a class="button button--paint" href="#reviews">Leave Us a Google Review</a>
         </div>
         <div class="review-grid">
           <article class="review-card reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Friendly service and easy to work with. Made our cleanup project so much simpler.”</p><span>— Local customer</span></article>
@@ -299,13 +370,13 @@
 
       <section class="gallery" aria-label="CK Dumpsters project gallery">
         <div class="gallery__track">
-          <img src="assets/images/CkKDumpsters_Gallery_1.webp" alt="Dumpster at a project site">
-          <img src="assets/images/CkKDumpsters_Gallery_2.webp" alt="Roll-off dumpster among trees">
-          <img src="assets/images/CkKDumpsters_Gallery_3.webp" alt="CK Dumpsters truck and container">
-          <img src="assets/images/CkKDumpsters_Gallery_4.webp" alt="Loaded dumpster ready for pickup">
-          <img src="assets/images/CkKDumpsters_Gallery_5.webp" alt="Dumpster rental in action">
-          <img src="assets/images/CkKDumpsters_Gallery_6.webp" alt="Project cleanup with a roll-off dumpster">
-          <img src="assets/images/CkKDumpsters_Gallery_7.webp" alt="CK Dumpsters delivery">
+          <img src="assets/images/CkKDumpsters_Gallery_1.webp" alt="Dumpster at a project site" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge photo: Dumpster at a project site">
+          <img src="assets/images/CkKDumpsters_Gallery_2.webp" alt="Roll-off dumpster among trees" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge photo: Roll-off dumpster among trees">
+          <img src="assets/images/CkKDumpsters_Gallery_3.webp" alt="CK Dumpsters truck and container" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge photo: CK Dumpsters truck and container">
+          <img src="assets/images/CkKDumpsters_Gallery_4.webp" alt="Loaded dumpster ready for pickup" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge photo: Loaded dumpster ready for pickup">
+          <img src="assets/images/CkKDumpsters_Gallery_5.webp" alt="Dumpster rental in action" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge photo: Dumpster rental in action">
+          <img src="assets/images/CkKDumpsters_Gallery_6.webp" alt="Project cleanup with a roll-off dumpster" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge photo: Project cleanup with a roll-off dumpster">
+          <img src="assets/images/CkKDumpsters_Gallery_7.webp" alt="CK Dumpsters delivery" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge photo: CK Dumpsters delivery">
           <img src="assets/images/CkKDumpsters_Gallery_1.webp" alt="" aria-hidden="true">
           <img src="assets/images/CkKDumpsters_Gallery_2.webp" alt="" aria-hidden="true">
           <img src="assets/images/CkKDumpsters_Gallery_3.webp" alt="" aria-hidden="true">
@@ -318,50 +389,49 @@
 
       <section class="faq section-wrap" id="faqs">
         <div class="section-heading reveal">
-          <h2>Dumpster rental FAQs</h2>
-          <p>Quick answers to a few common questions.</p>
+          <h2>Dumpster Rental FAQs</h2>
+          <p>Have questions about renting a dumpster in Northeast Florida? We've put together answers to some of the most common questions to help you prepare for your next project.</p>
         </div>
         <div class="faq-list">
           <details class="faq-item reveal">
-            <summary>What size dumpster do I need?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>The right size depends on your project and the type of debris. Check our size guide above or give us a call and we’ll help you choose.</p>
+            <summary>What size dumpster do I need?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>The right dumpster size depends on the type of project, the amount of debris, and the materials you're disposing of. We offer 15-, 20-, and 30-yard dumpsters, as well as a dedicated concrete dumpster. Contact us if you need help choosing the right size.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>How much does it cost to rent a dumpster?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Pricing depends on the dumpster size, rental details, and location. Contact us for current pricing and availability.</p>
+            <summary>How much does it cost to rent a dumpster?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>Our standard roll-off dumpster rentals start at $450. Pricing varies by dumpster size, with specified weight allowances included in each standard rental.</p>
           </details>
           <details class="faq-item reveal" open>
-            <summary>How long can I keep my dumpster?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Rental periods vary by order. Ask us about scheduling options when you request your dumpster.</p>
+            <summary>How long can I keep my dumpster?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>Our dumpster rentals cover 30 days. An inactivity fee applies after 30 days without use. Contact us for additional information about extended rentals.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>What size dumpster do I need?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>We offer multiple sizes for home cleanouts, renovations, construction, and more. We’re happy to help you find a good fit.</p>
+            <summary>What happens if I exceed my dumpster's weight allowance?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>Our standard 15-, 20-, and 30-yard dumpster rentals include weight allowances of 2, 3, and 4 tons, respectively. Additional weight is charged per ton. Contact us for current overage pricing.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>How much does it cost to rent a dumpster?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Call CK Dumpsters for a quote based on your project and preferred delivery location.</p>
+            <summary>Can I put concrete in a regular dumpster?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>We offer a dedicated 20-yard concrete dumpster for concrete-only disposal. Contact us before loading concrete or other heavy materials into a standard dumpster.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>How much does it cost to rent a dumpster?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Reach out and we’ll walk you through the options before you book.</p>
+            <summary>Where can my dumpster be placed?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>Dumpster placement depends on the available space, property access, surface conditions, and any applicable local requirements. Contact our team to discuss placement before scheduling delivery.</p>
           </details>
-        </div>
-      </section>
-
-      <section class="size-guide section-wrap">
-        <div class="section-heading reveal">
-          <h2>Quick size guide</h2>
-          <p>Not sure which dumpster size is right for your project? Compare the options below.</p>
-        </div>
-        <div class="size-guide__items">
-          <article class="size-guide__item reveal"><img src="assets/graphics-and-icons/CKDumpster_Illustration_15yd.svg" alt=""><h3>15-Yard Dumpster</h3></article>
-          <article class="size-guide__item reveal"><img src="assets/graphics-and-icons/CKDumpster_Illustration_20yd.svg" alt=""><h3>20-Yard Dumpster</h3></article>
-          <article class="size-guide__item reveal"><img src="assets/graphics-and-icons/CKDumpster_Illustration_30yd.svg" alt=""><h3>30-Yard Dumpster</h3></article>
+          <details class="faq-item reveal">
+            <summary>Do you rent dumpsters to homeowners and contractors?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>Yes! We offer dumpster rental options for residential, commercial, construction, renovation, landscaping, and demolition projects.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How do I know if I've exceeded my dumpster's weight limit?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>The weight of your dumpster depends on the type and amount of material you dispose of. Heavy materials, such as concrete, roofing shingles, and dirt, can reach your weight limit before the dumpster is completely full. The actual weight of your debris is typically determined at the disposal facility after pickup. If you're concerned about exceeding your included weight allowance, contact our team for help choosing the right dumpster for your project.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What areas do you serve?<span class="faq-icon" aria-hidden="true"><i class="faq-icon__closed" data-lucide="circle-plus"></i><i class="faq-icon__open" data-lucide="circle-minus"></i></span></summary>
+            <p>CK Dumpsters is based in Orange Park, Florida, and serves communities throughout Northeast Florida. Contact us to confirm availability at your location.</p>
+          </details>
         </div>
         <div class="hero__actions hero__actions--center">
-          <a class="button button--paint" href="#request">Request a Dumpster Rental</a>
-          <a class="button button--blue" href="tel:+19049031184">Call (904) 903-1184</a>
+          <a class="button button--paint" href="#faqs">View All FAQs</a>
         </div>
       </section>
     </main>
@@ -372,23 +442,43 @@
           <img src="assets/logos/CK_Dumpsters_Logo_Main.png" alt="CK Dumpsters">
         </a>
         <div class="footer-column">
-          <h2>Quick links</h2>
-          <a href="#rentals">Rentals</a><a href="#how-it-works">Our process</a><a href="#reviews">Reviews</a><a href="#faqs">FAQs</a>
+          <h2>Quick Links</h2>
+          <nav class="footer-links" aria-label="Footer quick links">
+            <a href="#top">Home</a>
+            <a href="#how-it-works">About Us</a>
+            <a href="#rentals">Dumpster Sizes &amp; Pricing</a>
+            <a href="#rentals">Dumpster Rental Services</a>
+            <a href="#materials">Accepted &amp; Prohibited Materials</a>
+            <a href="#how-it-works">Service Areas</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#faqs">FAQs</a>
+            <a href="#request">Contact Us</a>
+          </nav>
         </div>
-        <div class="footer-column">
-          <h2>Dumpster rentals</h2>
-          <a href="#rentals">15-Yard Dumpster</a><a href="#rentals">20-Yard Dumpster</a><a href="#rentals">30-Yard Dumpster</a><a href="#rentals">Concrete Dumpster</a>
+        <div class="footer-column footer-column--rentals">
+          <h2>Dumpster Rentals &amp; Contact Us</h2>
+          <h3>Dumpster Rentals</h3>
+          <nav class="footer-links" aria-label="Dumpster rental options">
+            <a href="#rentals">15-Yard Dumpster Rental</a>
+            <a href="#rentals">20-Yard Dumpster Rental</a>
+            <a href="#rentals">30-Yard Dumpster Rental</a>
+            <a href="#rentals">Concrete Dumpster Rental</a>
+          </nav>
+          <h3>Contact Us</h3>
+          <p class="footer-contact"><i data-lucide="map-pin-check-inside" aria-hidden="true"></i><span>1680 Smith St., Suite 6<br>Orange Park, FL 32073</span></p>
+          <a class="footer-contact" href="tel:+19049031184"><i data-lucide="phone" aria-hidden="true"></i><span>(904) 903-1184</span></a>
         </div>
-        <div class="footer-column footer-column--contact">
-          <h2>Get in touch</h2>
-          <p>Need help with your project? We’re here to help.</p>
-          <a href="tel:+19049031184"><i data-lucide="phone" aria-hidden="true"></i>(904) 903-1184</a>
-          <a href="#request"><i data-lucide="map-pin" aria-hidden="true"></i>Serving Northeast Florida</a>
+        <div class="footer-column footer-column--mission">
+          <h2>Our Mission</h2>
+          <p>To provide affordable, reliable roll-off dumpster rentals for residential, commercial, and construction projects throughout Northeast Florida. From small cleanouts to big jobs, our mission is to simplify waste removal and help you make room for what's next.</p>
         </div>
       </div>
       <div class="site-footer__bottom">
-        <span>© <span id="year">2026</span> CK Dumpsters. All rights reserved.</span>
-        <a href="#top">Back to top ↑</a>
+        <span>Copyright © <span id="year">2026</span> CK Dumpsters. All rights reserved.</span>
+        <div class="site-footer__future-links">
+          <span aria-disabled="true">Privacy Policy</span>
+          <span aria-disabled="true">Sitemap</span>
+        </div>
       </div>
     </footer>
   </body>
