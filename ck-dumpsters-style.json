@@ -741,7 +741,7 @@
         "padding": "60px 64px",
         "gap_px": 12,
         "animation": "45s linear infinite",
-        "continuous_loop": "Seven photos followed by the same seven decorative duplicates."
+        "continuous_loop": "Ten photos followed by the same ten decorative duplicates."
       },
       "photo_style": {
         "width": "clamp(175px, 20vw, 255px)",
@@ -952,7 +952,10 @@
       "assets/images/CkKDumpsters_Gallery_4.webp",
       "assets/images/CkKDumpsters_Gallery_5.webp",
       "assets/images/CkKDumpsters_Gallery_6.webp",
-      "assets/images/CkKDumpsters_Gallery_7.webp"
+      "assets/images/CkKDumpsters_Gallery_7.webp",
+      "assets/images/CkKDumpsters_Gallery_8.webp",
+      "assets/images/CkKDumpsters_Gallery_9.webp",
+      "assets/images/CkKDumpsters_Gallery_10.webp"
     ],
     "icon_library": {
       "name": "Lucide",
