@@ -99,8 +99,8 @@
       "box_sizing": "border-box",
       "minimum_body_width_px": 320,
       "scroll_behavior": "smooth",
-      "scroll_padding_top_px": 186,
-      "scroll_padding_top_at_max_760px": 112,
+      "scroll_padding_top_px": 200,
+      "scroll_padding_top_at_max_760px": 127,
       "section_wrap_and_band_padding": "50px max(24px, calc((100% - 1160px) / 2))",
       "section_vertical_padding_at_max_1000px": 40,
       "section_padding_at_max_760px": "30px 20px",
@@ -143,7 +143,8 @@
           "tablet_at_max_1000px": "150 x 150",
           "mobile_at_max_760px": "100 x 100",
           "desktop_position": "Absolute over the navigation bar; does not increase bar height."
-        }
+        },
+        "mobile_at_max_760px_padding_bottom": "15px"
       },
       "navigation": {
         "desktop_layout": "Horizontal flex row, right aligned.",
@@ -176,26 +177,26 @@
         "text_alignment": "center"
       },
       "heading": {
-        "semantic_h1_count": 1,
-        "line_elements": "Two block spans within the H1.",
-        "font_family": "Road Rage",
-        "font_weight": 400,
-        "color": "#011F42",
+        "structure": "One semantic H1 with two independently styled block spans",
+        "line_1": {
+          "text": "Roll-Off Dumpster Rentals",
+          "class": "hero__line hero__line--first",
+          "font_size_desktop_px": 90,
+          "font_size_tablet_px": 75,
+          "font_size_mobile_px": 60
+        },
+        "line_2": {
+          "text": "in Northeast Florida",
+          "class": "hero__line hero__line--second",
+          "font_size_desktop_px": 75,
+          "font_size_tablet_px": 65,
+          "font_size_mobile_px": 50
+        },
+        "font": "Road Rage Regular",
         "text_transform": "uppercase",
-        "base_font_size": "min(150px, 14cqi), where cqi is based on the hero copy container.",
-        "first_line": {
-          "text": "Big Projects,",
-          "font_size": "1.4em"
-        },
-        "second_line": {
-          "text": "Simple Solutions",
-          "font_size": "1em"
-        },
-        "line_height": {
-          "default_desktop": 0.667,
-          "at_max_1000px": 0.78
-        },
-        "alignment": "Centered; natural Road Rage text widths render within approximately 6% of each other."
+        "text_align": "center",
+        "line_height": "tight, non-overlapping",
+        "hover_animation": "Independent text shake per line"
       },
       "intro": {
         "font_family": "Barlow",
@@ -399,7 +400,7 @@
           "font": "Road Rage 30px, weight 400, line-height 1.1.",
           "at_max_1000px": "25px",
           "layout": "Two columns; container query at card width 380px centers a flexible two-column grid.",
-          "icons": "Lucide trash-2, 18–24px, stroke width 3."
+          "icons": "Lucide trash-2, 18\u201324px, stroke width 3."
         },
         "fine_print": "Barlow 14px italic, line-height 1.2."
       },
@@ -416,7 +417,7 @@
           "name": "15-Yard Dumpster",
           "price": "$450 / 30 Days",
           "capacity": "2 Tons Included",
-          "dimensions": "12′ L × 7′ W × 5′ H",
+          "dimensions": "12\u2032 L \u00d7 7\u2032 W \u00d7 5\u2032 H",
           "illustration_asset_key": "15_yard",
           "project_examples": [
             "Garage Cleanouts",
@@ -433,7 +434,7 @@
           "name": "20-Yard Dumpster",
           "price": "$550 / 30 Days",
           "capacity": "3 Tons Included",
-          "dimensions": "20′ L × 7′ W × 4′ H",
+          "dimensions": "20\u2032 L \u00d7 7\u2032 W \u00d7 4\u2032 H",
           "illustration_asset_key": "20_yard",
           "project_examples": [
             "Kitchen Remodels",
@@ -450,7 +451,7 @@
           "name": "30-Yard Dumpster",
           "price": "$650 / 30 Days",
           "capacity": "4 Tons Included",
-          "dimensions": "20′ L × 7′ W × 6′ H",
+          "dimensions": "20\u2032 L \u00d7 7\u2032 W \u00d7 6\u2032 H",
           "illustration_asset_key": "30_yard",
           "project_examples": [
             "New Construction",
@@ -824,6 +825,29 @@
         "year": "Initialized as 2026 in HTML and replaced with the current year by JavaScript.",
         "future_items": "Privacy Policy and Sitemap are non-link spans until destinations exist."
       }
+    },
+    "back_to_top_button": {
+      "description": "Floating button for smooth scrolling to top",
+      "position": "fixed bottom-right",
+      "dimensions": "44px \u00d7 44px",
+      "background": "#B6FA1A",
+      "icon": "Lucide arrow-up, navy #011F42, 24px, stroke-width 3",
+      "border_radius": "50%",
+      "placement": "20px from right and bottom",
+      "mobile_safe_areas": "Accounts for safe-area-inset",
+      "scroll_behavior": "smooth",
+      "visibility": "Shown when scrolled more than 300px down",
+      "accessibility": "Keyboard accessible, reduced-motion support"
+    },
+    "faq": {
+      "questions": {
+        "font_size_desktop_px": 40,
+        "font_size_tablet_px": 30,
+        "font_size_mobile_px": 30,
+        "font_family": "Road Rage",
+        "line_height": 1.05,
+        "min_height_px": 76
+      }
     }
   },
   "motion_and_interactions": {
@@ -893,4 +917,3 @@
     }
   }
 }
-

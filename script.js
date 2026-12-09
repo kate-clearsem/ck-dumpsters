@@ -154,13 +154,39 @@ if (serviceAreaMap) {
 
     const target = event.target;
     const marker = target instanceof Element ? target.closest(".map-marker") : null;
-
+    
     if (marker && hoveredMarker !== marker) {
       hoveredMarker = marker;
       updateCountyDisplay();
     } else if (!mapTooltip.contains(target) && !marker && hoveredMarker) {
       hoveredMarker = null;
       updateCountyDisplay();
+    }
+  });
+
+  serviceAreaMap.addEventListener("click", (event) => {
+    if (event.target === countyImage || event.target === serviceAreaMap) {
+      const rect = serviceAreaMap.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * mapViewBox.width;
+      const y = ((event.clientY - rect.top) / rect.height) * mapViewBox.height;
+      
+      let closestMarker = null;
+      let closestDistance = Infinity;
+      
+      mapMarkers.forEach((marker) => {
+        const markerX = Number(marker.dataset.mapX);
+        const markerY = Number(marker.dataset.mapY);
+        const distance = Math.sqrt((x - markerX) ** 2 + (y - markerY) ** 2);
+        
+        if (distance < closestDistance && distance < 100) {
+          closestDistance = distance;
+          closestMarker = marker;
+        }
+      });
+      
+      if (closestMarker) {
+        selectCounty(closestMarker);
+      }
     }
   });
 
@@ -239,6 +265,48 @@ if (gallery) {
       closeGalleryPhotos();
     }
   });
+
+  // Manual scrolling and touch swiping
+  const galleryTrack = gallery.querySelector(".gallery__track");
+  let isManuallyScrolling = false;
+  let scrollTimeout;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let lastScrollLeft = 0;
+  let lastScrollTime = 0;
+
+  const pauseAutoScroll = () => {
+    isManuallyScrolling = true;
+    galleryTrack.style.animationPlayState = "paused";
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      isManuallyScrolling = false;
+      galleryTrack.style.animationPlayState = "running";
+    }, 2000);
+  };
+
+  galleryTrack.addEventListener("wheel", (event) => {
+    pauseAutoScroll();
+  }, { passive: true });
+
+  galleryTrack.addEventListener("touchstart", (event) => {
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+    lastScrollLeft = galleryTrack.scrollLeft;
+    pauseAutoScroll();
+  }, { passive: true });
+
+  galleryTrack.addEventListener("touchmove", (event) => {
+    if (Math.abs(event.touches[0].clientY - touchStartY) > Math.abs(event.touches[0].clientX - touchStartX)) {
+      return;
+    }
+    pauseAutoScroll();
+  }, { passive: true });
+
+  galleryTrack.addEventListener("scroll", () => {
+    lastScrollTime = Date.now();
+    pauseAutoScroll();
+  }, { passive: true });
 }
 
 const deliveryDate = document.querySelector("#delivery-date");
@@ -436,6 +504,23 @@ if (rentalForm && formNote) {
     event.preventDefault();
     formNote.textContent = "This demo form isn't connected yet. Please call (904) 903-1184 to request your rental.";
   });
+}
+
+
+// Back-to-top button
+const backToTopButton = document.querySelector(".back-to-top");
+if (backToTopButton) {
+  const toggleBackToTopVisibility = () => {
+    const isVisible = window.scrollY > 300;
+    backToTopButton.classList.toggle("is-visible", isVisible);
+  };
+
+  window.addEventListener("scroll", toggleBackToTopVisibility, { passive: true });
+  backToTopButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  toggleBackToTopVisibility();
 }
 
 const year = document.querySelector("#year");

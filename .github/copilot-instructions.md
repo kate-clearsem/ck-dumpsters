@@ -37,3 +37,15 @@
 - Update existing specifications rather than creating duplicate JSON files.
 - Document finalized design decisions when requested.
 - Do not automatically regenerate the entire JSON after every change.
+
+## Execution Efficiency
+
+- Execute requested changes directly.
+- Do not narrate intermediate steps.
+- Do not repeatedly inspect the same files.
+- Do not create test scripts for minor visual changes.
+- Perform only essential validation.
+- Do not update the master JSON unless requested.
+- Limit completion summaries to three lines.
+- Do not suggest additional changes unless necessary.
+- Preserve all unrelated code and styling.
