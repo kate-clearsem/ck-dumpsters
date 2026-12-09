@@ -1145,16 +1145,30 @@ p a[href^="tel:"]:hover {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 14px;
-  height: 14px;
+  width: 40px;
+  height: 40px;
   transform: translate(-50%, -50%);
-  border: 2px solid #ffffff;
+  border: 3px solid var(--navy);
   border-radius: 50%;
-  background: #011f42;
+  background: #fff;
   box-shadow: 0 0 2px 2px rgba(255, 255, 255, 0.45);
   content: "";
   pointer-events: none;
   animation: map-marker-glow 2s ease-in-out infinite;
+}
+
+.map-marker::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
+  pointer-events: none;
 }
 
 .map-marker:focus-visible {
@@ -1175,7 +1189,7 @@ p a[href^="tel:"]:hover {
   justify-content: center;
   padding: 4px 10px 6px;
   transform-origin: center;
-  border: 1px solid #011f42;
+  border: 3px solid var(--navy);
   border-radius: 5px;
   background: #ffffff;
   box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
@@ -1189,19 +1203,23 @@ p a[href^="tel:"]:hover {
 }
 
 .map-label[data-position="left-center"] {
-  transform: translateY(-50%);
+  transform: translate(15px, -50%);
 }
 
 .map-label[data-position="right-center"] {
-  transform: translate(-100%, -50%);
+  transform: translate(calc(-100% - 15px), -50%);
+}
+
+.map-label[data-position="top-left"] {
+  transform: translate(12px, 12px);
 }
 
 .map-label[data-position="top-right"] {
-  transform: translateX(-100%);
+  transform: translate(calc(-100% - 12px), 12px);
 }
 
 .map-label[data-position="center-top"] {
-  transform: translateX(-50%);
+  transform: translate(-50%, 15px);
 }
 
 .map-label.is-visible {
@@ -1502,6 +1520,10 @@ p a[href^="tel:"]:hover {
   text-transform: none;
 }
 
+@media (min-width: 1001px) {
+  .footer-column--rentals h3:first-child { margin-top: 45.5px; }
+}
+
 .footer-links a,
 .footer-link-placeholder {
   display: block;
@@ -1520,6 +1542,17 @@ p a[href^="tel:"]:hover {
 .footer-column a:focus-visible {
   color: var(--lime);
   font-weight: 700;
+}
+
+.footer-column .button:hover,
+.footer-column .button:active,
+.footer-column .button:focus-visible {
+  color: var(--navy);
+  font-weight: 400;
+}
+
+.footer-column--mission .button {
+  margin-top: 8px;
 }
 
 .footer-column p {
@@ -1680,6 +1713,7 @@ p a[href^="tel:"]:hover {
   .primary-nav a:not(.button) { color: var(--navy); }
   .primary-nav .button { align-self: center; }
   .primary-nav .button--nav { font-size: 25px; }
+  .footer-column--mission .button--nav { font-size: 25px; }
   .hero__copy { padding: 38px 0 16px; }
   .primary-nav .primary-nav__home::after { background: var(--navy); }
   .primary-nav .primary-nav__home:hover { color: var(--navy); }
