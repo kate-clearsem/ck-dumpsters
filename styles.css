@@ -347,10 +347,6 @@ h5 {
   transition: transform 180ms ease;
 }
 
-.hero__line--mobile {
-  display: none;
-}
-
 .hero__line--location {
   font-size: 100px;
 }
@@ -1634,11 +1630,13 @@ p a[href^="tel:"]:hover {
 @media (max-width: 760px) {
   :root { scroll-padding-top: 144px; }
   h1 { font-size: 75px; }
-  .hero__line--desktop { display: none; }
-  .hero__line--mobile { display: block; }
+  .hero__line--combined { display: contents; }
+  .hero__word { display: block; transition: transform 180ms ease; }
+  .hero__line--combined:hover { transform: none; animation: none; }
+  .hero__word:hover { transform: scale(1.035) rotate(-0.3deg); animation: hero-line-shake 280ms ease-in-out; }
   .hero__line--roll-off { font-size: min(125px, calc(40.85vw - 16.34px)); }
-  .hero__line--dumpster { font-size: min(125px, calc(35.49vw - 14.196px)); }
-  .hero__line--rentals { font-size: min(125px, calc(44.44vw - 17.776px)); }
+  .hero__word--dumpster { font-size: min(125px, calc(35.49vw - 14.196px)); }
+  .hero__word--rentals { font-size: min(125px, calc(44.44vw - 17.776px)); }
   .hero__line--location { font-size: min(60px, calc(16.52vw - 6.608px)); }
   h2 { font-size: 60px; }
   h3 { font-size: 40px; }
@@ -1689,6 +1687,7 @@ p a[href^="tel:"]:hover {
   .benefit { min-height: 49px; padding-inline: 13px; font-size: 14px; }
   .section-wrap, .section-band { padding: 30px 20px; }
   .request { grid-template-columns: 1fr; gap: 34px; }
+  .rental-card__title { font-size: 50px; }
   .rental-card__price { font-size: 40px; }
   .request__image { max-width: 580px; margin: auto; }
   .request__panel { width: min(calc(100% - 40px), 540px); margin: auto; }
