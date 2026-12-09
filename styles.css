@@ -275,7 +275,6 @@ textarea {
 }
 
 .hero__copy {
-  container-type: inline-size;
   width: min(1060px, calc(100% - 40px));
   margin: auto;
   padding: 48px 0 16px;
@@ -333,10 +332,10 @@ h5 {
   margin-bottom: 14px;
   color: #011f42;
   font-family: var(--heading);
-  font-size: min(150px, 18.4cqi);
+  font-size: 150px;
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 0.9;
+  line-height: 0.78;
   text-align: center;
   text-transform: uppercase;
 }
@@ -353,7 +352,7 @@ h5 {
 }
 
 .hero__line--location {
-  font-size: 0.666667em;
+  font-size: 100px;
 }
 
 .hero__line:hover {
@@ -1600,10 +1599,13 @@ p a[href^="tel:"]:hover {
   transform: translateY(0);
 }
 
+@media (max-width: 1023px) {
+  .hero h1 { font-size: 125px; }
+  .hero__line--location { font-size: 60px; }
+}
+
 @media (max-width: 1000px) {
   h1 { font-size: 100px; }
-  .hero h1 { font-size: min(125px, 18.4cqi); }
-  .hero__line--location { font-size: 0.48em; }
   h2 { font-size: 75px; }
   h3 { font-size: 50px; }
   h4 { font-size: 50px; }
@@ -1632,9 +1634,12 @@ p a[href^="tel:"]:hover {
 @media (max-width: 760px) {
   :root { scroll-padding-top: 144px; }
   h1 { font-size: 75px; }
-  .hero h1 { font-size: min(125px, 33.2cqi); }
   .hero__line--desktop { display: none; }
   .hero__line--mobile { display: block; }
+  .hero__line--roll-off { font-size: min(125px, calc(40.85vw - 16.34px)); }
+  .hero__line--dumpster { font-size: min(125px, calc(35.49vw - 14.196px)); }
+  .hero__line--rentals { font-size: min(125px, calc(44.44vw - 17.776px)); }
+  .hero__line--location { font-size: min(60px, calc(16.52vw - 6.608px)); }
   h2 { font-size: 60px; }
   h3 { font-size: 40px; }
   h4 { font-size: 40px; }
