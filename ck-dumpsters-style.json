@@ -22,6 +22,7 @@
     ],
     "responsive_breakpoints_px": {
       "tablet_max": 1000,
+      "hero_tablet_max": 1023,
       "mobile_max": 760,
       "single_rental_column_max": 680,
       "narrow_mobile_max": 520
@@ -100,7 +101,8 @@
       "minimum_body_width_px": 320,
       "scroll_behavior": "smooth",
       "scroll_padding_top_px": 200,
-      "scroll_padding_top_at_max_760px": 127,
+      "scroll_padding_top_at_max_760px": 144,
+      "body_overflow_x": "hidden",
       "section_wrap_and_band_padding": "50px max(24px, calc((100% - 1160px) / 2))",
       "section_vertical_padding_at_max_1000px": 40,
       "section_padding_at_max_760px": "30px 20px",
@@ -144,7 +146,11 @@
           "mobile_at_max_760px": "100 x 100",
           "desktop_position": "Absolute over the navigation bar; does not increase bar height."
         },
-        "mobile_at_max_760px_padding_bottom": "15px"
+        "header_background_padding": {
+          "desktop": "72px 0 28px",
+          "at_max_1000px": "72px 0 12px",
+          "at_max_760px": "25px 0 15px"
+        }
       },
       "navigation": {
         "desktop_layout": "Horizontal flex row, right aligned.",
@@ -173,29 +179,39 @@
       "copy_container": {
         "width": "min(1060px, calc(100% - 40px))",
         "padding": "48px 0 16px",
-        "container_type": "inline-size",
+        "container_type": "normal",
         "text_alignment": "center"
       },
       "heading": {
-        "structure": "One semantic H1 with two independently styled block spans",
+        "structure": "One semantic H1: three block lines on desktop and tablet; Dumpster and Rentals become separate block lines on mobile.",
         "line_1": {
-          "text": "Roll-Off Dumpster Rentals",
-          "class": "hero__line hero__line--first",
-          "font_size_desktop_px": 90,
-          "font_size_tablet_px": 75,
-          "font_size_mobile_px": 60
+          "text": "Roll-Off",
+          "class": "hero__line hero__line--roll-off",
+          "font_size_desktop_px": 150,
+          "font_size_tablet_px": 125,
+          "font_size_mobile": "min(125px, calc(40.85vw - 16.34px))"
         },
         "line_2": {
+          "text": "Dumpster Rentals",
+          "class": "hero__line hero__line--combined",
+          "font_size_desktop_px": 150,
+          "font_size_tablet_px": 125,
+          "mobile_lines": {
+            "Dumpster": "min(125px, calc(35.49vw - 14.196px))",
+            "Rentals": "min(125px, calc(44.44vw - 17.776px))"
+          }
+        },
+        "line_3": {
           "text": "in Northeast Florida",
-          "class": "hero__line hero__line--second",
-          "font_size_desktop_px": 75,
-          "font_size_tablet_px": 65,
-          "font_size_mobile_px": 50
+          "class": "hero__line hero__line--location",
+          "font_size_desktop_px": 100,
+          "font_size_tablet_px": 60,
+          "font_size_mobile": "min(60px, calc(16.52vw - 6.608px))"
         },
         "font": "Road Rage Regular",
         "text_transform": "uppercase",
         "text_align": "center",
-        "line_height": "tight, non-overlapping",
+        "line_height": 0.78,
         "hover_animation": "Independent text shake per line"
       },
       "intro": {
@@ -301,6 +317,7 @@
         "box_shadow": "12px 12px 24px rgba(1, 31, 66, 0.12)",
         "desktop_margin_left_px": -80,
         "padding": "clamp(28px, 4vw, 48px)",
+        "at_max_760px_width": "min(calc(100% - 40px), 540px)",
         "at_max_520px": {
           "padding": "25px 20px",
           "border_width_px": 4,
@@ -356,7 +373,8 @@
         "border": "1px solid #C6CCD4",
         "border_radius_px": 9,
         "padding": "10px 13px 10px 43px",
-        "font_size_px": 16
+        "font_size_px": 16,
+        "date_input": "Native date input uses width and max-width 100%, min-width 0, and border-box sizing."
       },
       "dropdown_behavior": "Custom accessible combobox synchronized with a visually hidden required native select. Supports pointer selection, arrows, Home/End, Enter/Space, Escape, Tab, and 500ms typeahead; closes on outside pointer and sizes its menu to available viewport height.",
       "submission": "Prevented from sending; shows a demo message directing the visitor to call (904) 903-1184."
@@ -387,20 +405,20 @@
         "image_fit": "contain"
       },
       "typography": {
-        "title": "Road Rage 60px, weight 400, uppercase.",
+        "title": "H3; Road Rage 60px desktop/tablet, 50px at max-width 760px, weight 400, uppercase.",
         "price": {
           "desktop_px": 50,
           "at_max_1000px": 45,
           "at_max_760px": 40,
-          "line_height": 1
+          "line_height": 1,
+          "rental_period": "Inline span, 30px at all breakpoints, baseline aligned."
         },
         "capacity_and_dimensions": "Road Rage 30px, weight 400, uppercase, line-height 1.",
         "description": "Barlow 18px, weight 400, line-height 1.25, 20px vertical margin.",
         "project_examples": {
-          "font": "Road Rage 30px, weight 400, line-height 1.1.",
-          "at_max_1000px": "25px",
-          "layout": "Two columns; container query at card width 380px centers a flexible two-column grid.",
-          "icons": "Lucide trash-2, 18\u201324px, stroke width 3."
+          "font": "Barlow Bold 18px desktop/tablet, 16px at max-width 760px; navy, line-height 1.3.",
+          "layout": "Two equal flexible columns; left aligned, 8px row gap and 12px column gap.",
+          "icons": "Standard disc list markers."
         },
         "fine_print": "Barlow 14px italic, line-height 1.2."
       },
@@ -527,7 +545,8 @@
         "Medical waste",
         "Explosive materials"
       ],
-      "note_font": "Barlow 18px, centered; maximum width 1000px."
+      "note_font": "Barlow 18px, centered; maximum width 1000px.",
+      "note_paragraphs": "Two paragraphs with 15px between them; inline phone links turn lime on hover."
     },
     "rental_process_steps": {
       "background": "#011F42",
@@ -581,7 +600,7 @@
         "border_color": "#FFFFFF",
         "border_width_px": 2,
         "active_counties_at_once": 1,
-        "initial_active_county": null
+        "initial_active_county": "Duval"
       },
       "markers": [
         {
@@ -627,9 +646,9 @@
       ],
       "marker_style": {
         "button_hit_area_px": 44,
-        "visible_circle_px": 14,
-        "fill": "#011F42",
-        "outline": "2px solid #FFFFFF",
+        "visible_circle_px": 30,
+        "fill": "#0161EE",
+        "outline": "5px solid #011F42",
         "inactive_z_index": 2,
         "active_z_index": 4,
         "glow": {
@@ -642,8 +661,8 @@
       "tooltip": {
         "z_index": 3,
         "background": "#FFFFFF",
-        "border": "1px solid #011F42",
-        "border_radius_px": 5,
+        "border": "5px solid #011F42",
+        "border_radius_px": 13,
         "box_shadow": "2px 2px 6px rgba(0, 0, 0, 0.2)",
         "padding": "4px 10px 6px",
         "width": "max-content",
@@ -651,12 +670,12 @@
         "county_name": "Road Rage, clamp(24px, 7.7cqi, 40px), uppercase, line-height 1.",
         "secondary_text": "Explore Service Area; Barlow, clamp(13px, 3.46cqi, 18px), blue, line-height 1.2.",
         "secondary_text_navigation": false,
-        "visibility": "Hidden by default; shown for active, hovered, or focused county.",
-        "position_adjustment": "Switches sides when near viewport edges; falls back to center-top when needed."
+        "visibility": "Duval is selected initially; shown for the active, hovered, or focused county.",
+        "position_adjustment": "Offset from the marker, switches sides near viewport edges, and falls back to center-top when needed."
       },
       "interactions": {
-        "desktop": "Pointer hover, keyboard focus, and click update the highlighted SVG and shared tooltip; mouse pointer leave clears the selection.",
-        "touch": "Tap selects a county; tapping outside clears it.",
+        "desktop": "Marker hover, keyboard focus, and click update the highlighted SVG and shared tooltip; mouse pointer leave restores the Duval selection. Clicking the map background selects the closest marker within 100 SVG coordinate units.",
+        "touch": "Tap a marker to select it, or tap the map background to select the closest marker within 100 SVG coordinate units; tapping outside restores Duval.",
         "keyboard": "Markers are native buttons with county aria-labels and aria-pressed state; focus shows county detail.",
         "state_precedence": "Hovered marker, then focused marker, then selected marker.",
         "stacking_order": {
@@ -704,6 +723,7 @@
     "photo_gallery": {
       "background": "#FFFFFF",
       "bottom_border": "18px solid #0161EE",
+      "overflow": "The gallery and max-content track use horizontal auto overflow; the gallery enables touch scrolling.",
       "track": {
         "width": "max-content",
         "padding": "60px 64px",
@@ -720,7 +740,7 @@
         "shadow": "0 4px 12px rgba(1, 31, 66, 0.2)",
         "expanded_scale": 1.5
       },
-      "interaction": "Hover or click/keyboard activation enlarges one photo and pauses the track; Escape, pointer leave, or outside click closes it.",
+      "interaction": "Hover or click/keyboard activation enlarges one photo and pauses the track; Escape, pointer leave, or outside click closes it. Track wheel, horizontal touch movement, and scroll events pause its animation and schedule a resume after two seconds.",
       "reduced_motion": "Track animation and image transitions are disabled."
     },
     "faq_accordion": {
@@ -737,14 +757,21 @@
       "summary_style": {
         "minimum_height_px": 76,
         "padding": "12px 18px",
-        "font": "Road Rage 40px",
+        "font": "Road Rage 30px",
         "line_height": 1.05
       },
       "icons": {
         "closed": "Lucide circle-plus",
         "open": "Lucide circle-minus",
-        "box_size_px": 40,
-        "stroke_width_px": 2.5,
+        "box_size_px": 44,
+        "visible_circle_px": 40,
+        "visible_circle_at_max_1000px": 35,
+        "minimum_hit_area_px": 44,
+        "stroke_width_px": 5,
+        "stroke_color": "#011F42",
+        "stroke_linecap": "square",
+        "fill": "Lime when closed, gray (#D9D9D9) when open.",
+        "shared_size_variable": "--interactive-icon-size",
         "open_state": "Crossfade and scale between closed and open icons."
       }
     },
@@ -816,6 +843,12 @@
         }
       },
       "mission": "To provide affordable, reliable roll-off dumpster rentals for residential, commercial, and construction projects throughout Northeast Florida. From small cleanouts to big jobs, our mission is to simplify waste removal and help you make room for what's next.",
+      "mission_cta": {
+        "text": "Request a Dumpster Rental",
+        "href": "#request",
+        "style": "Lime navigation button; left aligned with 8px top margin."
+      },
+      "rental_and_contact_headings": "Dumpster Rentals and Contact Us are H2 headings styled like Quick Links and Our Mission.",
       "copyright_bar": {
         "background": "#FFFFFF",
         "minimum_height_px": 45,
@@ -829,19 +862,20 @@
     "back_to_top_button": {
       "description": "Floating button for smooth scrolling to top",
       "position": "fixed bottom-right",
-      "dimensions": "44px \u00d7 44px",
-      "background": "#B6FA1A",
-      "icon": "Lucide arrow-up, navy #011F42, 24px, stroke-width 3",
+      "dimensions": "Minimum 44px \u00d7 44px hit area; visible circle 40px, or 35px at max-width 1000px.",
+      "background": "Transparent button; lime #B6FA1A circle fill.",
+      "icon": "Inline circle-and-arrow SVG, navy #011F42, 5px non-scaling stroke, square line caps.",
       "border_radius": "50%",
-      "placement": "20px from right and bottom",
+      "placement": "max(20px, safe-area inset) from right and bottom",
       "mobile_safe_areas": "Accounts for safe-area-inset",
-      "scroll_behavior": "smooth",
-      "visibility": "Shown when scrolled more than 300px down",
+      "scroll_behavior": "Smooth; instant when reduced motion is requested.",
+      "visibility": "Always visible.",
+      "shared_size_variable": "--interactive-icon-size",
       "accessibility": "Keyboard accessible, reduced-motion support"
     },
     "faq": {
       "questions": {
-        "font_size_desktop_px": 40,
+        "font_size_desktop_px": 30,
         "font_size_tablet_px": 30,
         "font_size_mobile_px": 30,
         "font_family": "Road Rage",
@@ -877,7 +911,7 @@
       "Barlow_Regular": "assets/fonts/Barlow/Barlow-Regular.ttf",
       "Barlow_Bold": "assets/fonts/Barlow/Barlow-Bold.ttf"
     },
-    "hero_background": "assets/images/Dumps_Hero.png",
+    "hero_background": "assets/images/CKDumpsterHero_1920x700.webp",
     "rental_inquiry_photo": "assets/images/CKDump_FormImage.webp",
     "rental_illustrations": {
       "15_yard": "assets/graphics-and-icons/CK-Dumpster_Illustration_15YARD.png",
