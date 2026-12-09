@@ -53,7 +53,8 @@ if (serviceAreaMap) {
   const mapTooltip = serviceAreaMap.querySelector(".map-label");
   const mapTooltipCounty = mapTooltip.querySelector(".map-label__county");
   const mapViewBox = { width: 326.8, height: 365.8 };
-  let selectedMarker = null;
+  const defaultMarker = mapMarkers.find((marker) => marker.dataset.county === "Duval");
+  let selectedMarker = defaultMarker;
   let hoveredMarker = null;
   let focusedMarker = null;
   let displayedMarker = null;
@@ -193,7 +194,7 @@ if (serviceAreaMap) {
   serviceAreaMap.addEventListener("pointerleave", (event) => {
     if (event.pointerType === "mouse") {
       hoveredMarker = null;
-      selectedMarker = null;
+      selectedMarker = defaultMarker;
       updateCountyDisplay();
     }
   });
@@ -204,7 +205,7 @@ if (serviceAreaMap) {
       && event.target instanceof Node
       && !serviceAreaMap.contains(event.target)
     ) {
-      selectedMarker = null;
+      selectedMarker = defaultMarker;
       hoveredMarker = null;
       const previouslyFocusedMarker = focusedMarker;
       focusedMarker = null;
@@ -507,20 +508,12 @@ if (rentalForm && formNote) {
 }
 
 
-// Back-to-top button
 const backToTopButton = document.querySelector(".back-to-top");
 if (backToTopButton) {
-  const toggleBackToTopVisibility = () => {
-    const isVisible = window.scrollY > 300;
-    backToTopButton.classList.toggle("is-visible", isVisible);
-  };
-
-  window.addEventListener("scroll", toggleBackToTopVisibility, { passive: true });
   backToTopButton.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
   });
-
-  toggleBackToTopVisibility();
 }
 
 const year = document.querySelector("#year");
